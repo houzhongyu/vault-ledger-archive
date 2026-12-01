@@ -1,0 +1,158 @@
+======================================================================
+VaultLedger (vault-ledger-archive) — Full Verification Log (Hardened)
+Date (UTC): 2026-12-01T11:22:11Z
+Deliverable: 79-ugreen-ai-nas-skills-hackathon-34k-rmb
+======================================================================
+
+=== [1/6] Official uliya-skill-kit/scripts/check-skill.mjs Evidence (docs/OFFICIAL_CHECK_RESULT.json) ===
+{
+  "checkFormatVersion": "2.0.0",
+  "status": "static-pass",
+  "target": {
+    "skillName": "vault-ledger-archive"
+  },
+  "catalog": {
+    "checkedVersion": "2.2.0"
+  },
+  "files": [
+    {
+      "path": "references/compliance-and-audit-rules.md",
+      "sha256": "24907e0526a6ffcd56812e4beb19e3d68c2e727e3d41900eeee8f36137a21b9e"
+    },
+    {
+      "path": "references/folder-and-tag-taxonomy.md",
+      "sha256": "ded666c58106c4660fcbe26be088748eee83a652ee7a9eb4da484f6cb5cfd946"
+    },
+    {
+      "path": "references/rollback-and-approval-protocol.md",
+      "sha256": "57c7d73d2f8c5a44dff04d5b6b80dadbcf0149b2d993e038093d5080ac256406"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "a81cc80a3916c9949b40fe7798b5137df3ecc57ec8f9a0d86cfc2abe4b44fae8"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "diagnostics": []
+}
+
+=== [2/6] Local Static Validator (engine/cli.py verify-skill) ===
+{
+  "checkFormatVersion": "2.0.0",
+  "status": "static-pass",
+  "target": {
+    "skillName": "vault-ledger-archive"
+  },
+  "catalog": {
+    "checkedVersion": "2.2.0"
+  },
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "a81cc80a3916c9949b40fe7798b5137df3ecc57ec8f9a0d86cfc2abe4b44fae8"
+    },
+    {
+      "path": "references/compliance-and-audit-rules.md",
+      "sha256": "24907e0526a6ffcd56812e4beb19e3d68c2e727e3d41900eeee8f36137a21b9e"
+    },
+    {
+      "path": "references/folder-and-tag-taxonomy.md",
+      "sha256": "ded666c58106c4660fcbe26be088748eee83a652ee7a9eb4da484f6cb5cfd946"
+    },
+    {
+      "path": "references/rollback-and-approval-protocol.md",
+      "sha256": "57c7d73d2f8c5a44dff04d5b6b80dadbcf0149b2d993e038093d5080ac256406"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "diagnostics": []
+}
+
+=== [3/6] Dist Package SHA256SUMS ===
+2b58e703be3f007517d96afd6868be13417266cc91164e02418b00d4f21c9774  vault-ledger-archive.zip
+a81cc80a3916c9949b40fe7798b5137df3ecc57ec8f9a0d86cfc2abe4b44fae8  vault-ledger-archive/SKILL.md
+24907e0526a6ffcd56812e4beb19e3d68c2e727e3d41900eeee8f36137a21b9e  vault-ledger-archive/references/compliance-and-audit-rules.md
+ded666c58106c4660fcbe26be088748eee83a652ee7a9eb4da484f6cb5cfd946  vault-ledger-archive/references/folder-and-tag-taxonomy.md
+57c7d73d2f8c5a44dff04d5b6b80dadbcf0149b2d993e038093d5080ac256406  vault-ledger-archive/references/rollback-and-approval-protocol.md
+
+=== [4/6] Automated End-to-End & Security Regression Suite (pytest) ===
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/bh_uv_cache/archive-v0/2L8hwKWZcLpIuQE-nUx7S/bin/python
+cachedir: /tmp/bh_pytest_cache
+rootdir: /Users/houxinzhe/Downloads/赏金猎人
+collecting ... collected 19 items
+
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_skill_contract_static_pass_zero_errors_zero_warnings PASSED [  5%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_dist_zip_integrity_and_security PASSED [ 10%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_pii_redaction_masks_personal_ids_and_preserves_invoice_numbers PASSED [ 15%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_path_jail_blocks_traversal_and_symlink_escape PASSED [ 21%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_anti_ssrf_vlm_url_guard PASSED [ 26%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_local_vlm_adapter_localhost_and_fallback PASSED [ 31%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_cross_modal_audit_reconciliation_and_fts5_search PASSED [ 36%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_duplicate_invoice_number_across_different_files_detected PASSED [ 42%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_approval_gate_apply_and_byte_verified_rollback PASSED [ 47%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_zero_silent_overwrite_on_destination_collision PASSED [ 52%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_uliya_sandbox_waiting_user_empty_stop_approval_and_partial PASSED [ 57%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_cli_verify_audit_and_unapproved_apply_exit_code PASSED [ 63%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_local_web_workbench_api_end_to_end PASSED [ 68%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_pii_leakage_hardening_multiline_bank_variants_and_doc_number PASSED [ 73%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_vlm_adapter_blocks_http_302_ssrf_redirect PASSED [ 78%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_apply_plan_counterparty_dotdot_sanitization_and_atomic_recovery PASSED [ 84%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_web_workbench_xss_hardening_and_bad_request_handling PASSED [ 89%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_skill_parity_unconfirmable_stop_ledger_collision_and_cli_default PASSED [ 94%]
+deliverables/79-ugreen-ai-nas-skills-hackathon-34k-rmb/tests/test_vault_ledger_e2e.py::test_deterministic_file_id_across_reindexes PASSED [100%]
+
+============================= 19 passed in 13.74s ==============================
+
+=== [5/6] Demo Video Verification (ffprobe & blackdetect) ===
+index=0
+codec_name=h264
+codec_type=video
+width=1920
+height=1080
+pix_fmt=yuv420p
+r_frame_rate=24/1
+index=1
+codec_name=aac
+codec_type=audio
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+duration=113.811333
+size=4038994
+bit_rate=283908
+blackdetect: ZERO_BLACK_FRAMES_CONFIRMED
+
+=== [6/6] ./SUBMIT.sh --dry-run (Zero-Drift & Sandbox Self-Check) ===
+============================================================
+[1/5] 校验核心交付文件与目录结构...
+============================================================
+  -> 核心交付文件齐全 (27 项)。
+============================================================
+[2/5] 校验 Uliya Skill 静态契约与安装包安全性...
+============================================================
+  -> skill/vault-ledger-archive 校验通过: status=static-pass (errors=0, warnings=0)
+  -> dist/vault-ledger-archive.zip 安全校验 & SHA-256 一致 (2b58e703be3f0075...)
+============================================================
+[3/5] 校验 MANIFEST.json SHA-256 零字节漂移...
+============================================================
+  -> MANIFEST.json 零字节漂移校验通过 (45 个文件)。
+============================================================
+[4/5] 校验目录洁净度（零临时缓存与垃圾文件）...
+============================================================
+  -> 零 .venv / __pycache__ / .pytest_cache / .DS_Store / .vault_ledger 残留。
+============================================================
+[5/5] 运行纯本地离线沙盒冒烟自检（零外部请求）...
+============================================================
+  -> 离线四专家编排、审批门禁拦截、跨模态对账与 SHA-256 原子回滚冒烟测试全部通过！
+============================================================
+DRY-RUN 全部通过！本地交付包处于可随时提交官网与推送魔搭的洁净状态。
+============================================================

@@ -1,0 +1,4 @@
+# Core runtime (engine/cli.py, engine/web_app.py, engine/vault_engine.py) uses Python >=3.10 standard library ONLY (zero external runtime dependencies).
+# Optional packages below are only required for running pytest or regenerating synthetic PNG fixtures / demo video:
+pytest>=8.0.0
+Pillow>=10.0.0

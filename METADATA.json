@@ -1,0 +1,34 @@
+{
+  "competition": "绿联首届 AI NAS 黑客松「Skills 生态共创计划」",
+  "portal_url": "https://hackathon.ugnas.com/",
+  "skill_hub_url": "https://skills.ugreen.com",
+  "skill_name": "vault-ledger-archive",
+  "display_name": "慧档安盾 · VaultLedger（跨模态私有票据/合同/证件合规归档 Skill）",
+  "track": "01 效率工具 Skills",
+  "reward_cny": 34000,
+  "reward_display": "¥34,000 纯现金总奖金池（第一名 ¥15,000 + AI NAS iDX6011 Pro，第二名 ¥10,000，第三名 ¥5,000，创新奖 ×2 各 ¥2,000）",
+  "payout_rail": "中国大陆银行卡（人民币结算）",
+  "round1_deadline": "2026-12-07 23:59 (UTC+8)",
+  "round2_nas_test_window": "2026-12-13 to 2026-12-17",
+  "final_deadline": "2026-12-18 23:59 (UTC+8)",
+  "login_platform": "ModelScope (魔搭社区 OAuth) / Email OTP",
+  "target_runtime": "UGREEN AI NAS (UGOS Pro / Uliya kimage-planb full main-agent, catalogVersion 2.2.0)",
+  "license": "MIT",
+  "official_kit_validation": {
+    "checker": "uliya-skill-kit/scripts/check-skill.mjs",
+    "check_format_version": "2.0.0",
+    "catalog_version": "2.2.0",
+    "status": "static-pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "acceptance_highlights": {
+    "registered_agents_orchestrated": ["file-agent", "photo-agent", "document-agent", "knowledge-agent"],
+    "catalog_clis_evidenced": ["ug-filesystem", "ug-filemgr", "file-workflow", "ug-photo", "ug-document", "ug-knowledge"],
+    "reconciliation_categories": 7,
+    "privacy_mode": "100% pure local execution, zero cloud upload, PII auto-redaction, localhost-only VLM guard",
+    "rollback_capability": "SHA-256 pre/post verified atomic move + rollback journal",
+    "pytest_passed": "19/19",
+    "demo_video": "docs/demo_walkthrough.mp4 (1920x1080 24fps H.264 + AAC Mandarin voiceover, ~114s)"
+  }
+}
