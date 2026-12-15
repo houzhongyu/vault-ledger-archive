@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
+import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -43,6 +45,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="慧档安盾 (VaultLedger) — 面向 AI NAS 的本地隐私票据/合同/证件归档与 Uliya 4 专家沙盒工具",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    demo = sub.add_parser("demo", help="在临时目录对合成样本进行离线对账")
+    demo.add_argument("--markdown", action="store_true", help="输出脱敏台账")
 
     p_val = sub.add_parser("verify-skill", help="校验 Uliya Skill 目录静态契约（对齐官方 check-skill.mjs v2.0.0）")
     p_val.add_argument("--skill-dir", default=str(ROOT / "skill" / "vault-ledger-archive"))
@@ -123,6 +128,13 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "demo":
+        with tempfile.TemporaryDirectory(prefix="vault-demo-") as tmp:
+            for folder in ("inbox_docs", "mobile_album_backup"):
+                shutil.copytree(ROOT / "demo_nas" / folder, Path(tmp) / folder, symlinks=True)
+            options = ["audit", "--nas-root", tmp, "--ref-date", "2026-12-01"]
+            return main(options + (["--markdown"] if args.markdown else []))
 
     if args.command == "verify-skill":
         res = validate_skill_dir(args.skill_dir)
