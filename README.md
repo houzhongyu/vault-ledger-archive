@@ -1,5 +1,36 @@
 # 慧档安盾 · VaultLedger (`vault-ledger-archive`)
 
+## 离线体验 · Offline demo
+
+无需 NAS、模型或 API 密钥。在项目根目录用 Python 3.10+（含 SQLite FTS5）运行下列任一命令。
+第一条生成中文台账，第二条输出 JSON。演示只使用随仓库提供的合成数据，索引随临时副本一起删除。
+
+VaultLedger reconciles contracts with invoices and receipt photos locally. Run either command
+from the repository root with Python 3.10+ and SQLite FTS5. No NAS, model, API key or pip
+install is needed. The demo uses synthetic fixtures and a temporary index. The report is
+in Chinese and JSON uses English field names. Sample photos use embedded fixture data,
+so the demo does not measure OCR accuracy on real photos.
+
+```sh
+python3 engine/cli.py demo --markdown
+python3 engine/cli.py demo
+```
+
+| 预期结果 · Expected result (2026-12-01) | Value |
+|---|---:|
+| 索引文件 · Indexed files | 12 |
+| 完全匹配 · Matched contracts | 1 |
+| 发票金额减合同金额 · Invoiced minus contracted | −¥300 |
+| 缺票合同 · Contracts missing invoices | 1 |
+| 未关联合同的票据 · Unlinked receipts or invoices | 2 |
+
+演示照片含预置样本信息，不能据此判断真实照片的 OCR 准确率。
+如需反馈问题，请提供 Python 版本、复现命令和合成样本的输出，勿上传真实票据或证件。
+
+To report a bug, include the Python version, command and synthetic output. Keep personal
+documents out of issue reports. To run the suite, install pytest in a virtual environment
+and run `python -m pytest -q`. Tests use local loopback servers.
+
 面向 **AI NAS（UGOS Pro / Uliya `kimage-planb` full `main-agent`）** 的纯本地隐私优先 **票据、合同与相册小票跨模态合规审计与审批式归档 Skill**。
 
 > 本项目为「绿联首届 AI NAS 黑客松 · Skills 生态共创计划」效率工具赛道独立原创参赛作品（MIT 协议，非绿联官方产品）。
@@ -95,7 +126,7 @@ python3 engine/cli.py serve
 # 浏览器打开 http://127.0.0.1:8790
 
 # 6. 运行端到端测试与交付包零漂移体检
-pytest -v tests/test_vault_ledger_e2e.py
+python3 -m pytest -v
 ./SUBMIT.sh --dry-run
 ```
 
